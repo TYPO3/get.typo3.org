@@ -215,7 +215,7 @@ class SatisBuildCommand extends Command
             throw new \RuntimeException(sprintf('The repository index "%s" must contain a JSON object.', $indexFile), 1_797_000_000);
         }
 
-        $index->warning = 'composer.typo3.org will shut down on 31 January 2027. '
+        $index->warning = 'composer.typo3.org will shut down on 31 March 2027. '
             . "Replace typo3-ter/* dependencies with the maintainers' Composer packages. "
             . 'Then remove composer.typo3.org from your composer.json. '
             . 'See https://get.typo3.org/misc/composer';
