@@ -31,6 +31,7 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Process\Process;
 
 #[AsCommand(name: 'satis:build', description: 'Build Composer Repository. By default changed extension since yesterday are rebuilt.')]
@@ -192,6 +193,8 @@ class SatisBuildCommand extends Command
                     $process->getCommandLine(),
                     $this->getProjectDir()
                 ));
+            } else {
+                $this->addDeprecationWarning($outputDir . '/packages.json');
             }
         }
 
@@ -202,6 +205,26 @@ class SatisBuildCommand extends Command
         $output->writeln(sprintf('Finished in %f seconds', $time));
 
         return $returnCode;
+    }
+
+    private function addDeprecationWarning(string $indexFile): void
+    {
+        $filesystem = new Filesystem();
+        $index = json_decode($filesystem->readFile($indexFile), false, 512, JSON_THROW_ON_ERROR);
+        if (!$index instanceof \stdClass) {
+            throw new \RuntimeException(sprintf('The repository index "%s" must contain a JSON object.', $indexFile), 1_797_000_000);
+        }
+
+        $index->warning = 'composer.typo3.org will shut down on 31 March 2027. '
+            . "Replace typo3-ter/* dependencies with the maintainers' Composer packages. "
+            . 'Then remove composer.typo3.org from your composer.json. '
+            . 'See https://get.typo3.org/misc/composer';
+        $index->{'warning-versions'} = '*';
+
+        $filesystem->dumpFile(
+            $indexFile,
+            json_encode($index, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n"
+        );
     }
 
     private function getProjectDir(): string
