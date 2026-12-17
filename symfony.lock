@@ -222,9 +222,6 @@
     "ralouphie/getallheaders": {
         "version": "3.0.3"
     },
-    "setasign/fpdi": {
-        "version": "v2.3.6"
-    },
     "symfony/asset": {
         "version": "v5.1.9"
     },

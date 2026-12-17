@@ -10,8 +10,6 @@ document.addEventListener("DOMContentLoaded", function() {
         return false;
     });
 
-    copyCommandToClipboard();
-
     bundlePackages(allComposerPackages);
 });
 
@@ -44,24 +42,11 @@ const bundlePackages = function(allComposerPackages) {
         });
     });
 };
-const checkAll = function(elementArray) {
-    Array.from(elementArray).forEach(element => {
-        element.checked = true;
-        element.parentElement.classList.add('active');
-    })
-};
 const uncheckAll = function(elementArray) {
     Array.from(elementArray).forEach(element => {
         element.checked = false;
         element.parentElement.classList.remove('active');
     })
-};
-
-const getContainerPosition = function(container) {
-    container.classList.remove('d-none');
-    const containerPosition = container.getBoundingClientRect();
-    container.classList.add('d-none');
-    return containerPosition.y + window.scrollY;
 };
 
 const vanillaAjaxForm = function(form) {
@@ -116,26 +101,4 @@ const hideAll = function(elementArray) {
 const checkboxChangeEvent = function() {
     const form = document.getElementById('js-composer-helper-form');
     vanillaAjaxForm(form);
-};
-
-const copyCommandToClipboard = function() {
-    const copyToClipboardButton = document.getElementsByClassName('js-command-copy-clipboard')[0];
-    copyToClipboardButton.addEventListener('click', function() {
-        const selection = window.getSelection();
-        const range = document.createRange();
-        const command = document.getElementsByClassName('js-composer-command')[0];
-        range.selectNodeContents(command);
-        selection.removeAllRanges();
-        selection.addRange(range);
-
-        document.execCommand('copy');
-        selection.removeAllRanges();
-
-        const original = copyToClipboardButton.textContent;
-        copyToClipboardButton.textContent = 'Copied!';
-
-        setTimeout(() => {
-            copyToClipboardButton.textContent = original;
-        }, 1200);
-    })
 };

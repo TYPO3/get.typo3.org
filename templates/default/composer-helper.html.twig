@@ -13,8 +13,8 @@
     {% frame with { color: 'lighter' } %}
         <h2>Select the composer packages</h2>
         <div class="js-composer-helper-console d-none">
-            <pre class="text-wrap bg-console"><div class="no-user-selection"># paste this into your console</div><code class="js-composer-command"><span class="no-user-selection">$ </span>composer require <span class="js-composer-helper-packages"></span></code></pre>
-            <button class="btn btn-dark m-0 js-command-copy-clipboard">copy to clipboard</button>
+            <pre class="code-box mb-3"><span class="d-block user-select-none"># paste this into your console</span><span class="user-select-none">$ </span><code>composer require <span class="js-composer-helper-packages"></span></code></pre>
+            <button type="button" class="btn btn-dark m-0" data-copy-code><span>copy to clipboard</span></button>
         </div>
     {% endframe %}
 
