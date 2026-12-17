@@ -4,12 +4,12 @@
             <div class="col-sm-auto">
                 <div class="input-group">
                     <span class="input-group-text" id="">Version {{ currentVersion.current.version }}{% if currentVersion.current.elts %} ELTS{% endif %}</span>
-                    <select class="form-control b_form__select form-select" onchange="if (this.value) window.location.href= '{{ path('root') }}release-notes/' + this.value;">
+                    <select class="form-control form-select" data-select-link aria-label="Version">
                         <option value="">Go to another version</option>
                         {% for version,entry in groupedVersions %}
                             <optgroup label="{{ version|replace({'.0000': ''}) }}">
                                 {% for note in entry.releases|sortByVersion %}
-                                    <option value="{{ note.version }}">{{ note.version }}{% if note.elts %} ELTS{% endif %}</option>
+                                    <option value="{{ path('release-notes-for-version', {version: note.version}) }}">{{ note.version }}{% if note.elts %} ELTS{% endif %}</option>
                                 {% endfor %}
                             </optgroup>
                         {% endfor %}

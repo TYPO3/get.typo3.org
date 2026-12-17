@@ -13,11 +13,10 @@
                 <div class="col-sm-auto">
                     <div class="input-group">
                         <span class="input-group-text" id="">{{ currentVersion.title }}</span>
-                        <select class="form-control form-select"
-                            onchange="if (this.value) window.location.href= '{{ path('root') }}version/' + this.value;">
-                            <option>Choose a different version</option>
+                        <select class="form-control form-select" data-select-link aria-label="Version">
+                            <option value="">Choose a different version</option>
                             {% for activeVersion in activeVersions %}
-                            <option value="{{ activeVersion.version }}">{{ activeVersion.title }}</option>
+                            <option value="{{ path('version', {version: activeVersion.version}) }}">{{ activeVersion.title }}</option>
                             {% endfor %}
                         </select>
                     </div>

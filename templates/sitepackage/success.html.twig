@@ -37,12 +37,11 @@
                                         in the root of your TYPO3 installation.</p>
                                     <p>Require the Site Package using Composer. Call the following commands in the folder
                                         that contains your root composer.json file. </p>
-                                    <pre style="white-space: pre-line;">
-                                        <code>
-                                            unzip {{ sitepackage.extensionKey }}.zip -d packages/{{ sitepackage.extensionKey }}
-                                            composer req {{ sitepackage.vendorNameAlternative }}/{{ sitepackage.packageNameAlternative }}:@dev
-                                        </code>
-                                    </pre>
+                                    {% set commands %}
+                                        unzip {{ sitepackage.extensionKey }}.zip -d packages/{{ sitepackage.extensionKey }}
+                                        composer req {{ sitepackage.vendorNameAlternative }}/{{ sitepackage.packageNameAlternative }}:@dev
+                                    {% endset %}
+                                    {% include 'default/partials/commands.html.twig' with {commands: commands} only %}
                                     {% include 'sitepackage/partials/typoscript-provider.twig' %}
                                     <p>See also the following section in the Site Package Tutorial:
                                         <a href="https://docs.typo3.org/permalink/t3sitepackage:extension-installation-site-package@{{ sitepackage.typo3Version }}" target="_blank" rel="noreferrer">Install the site package you just created</a>.</p>
@@ -70,12 +69,11 @@
                                         <a href="https://docs.typo3.org/permalink/t3coreapi:legacy-directory-typo3conf-ext@{{ sitepackage.typo3Version }}" target="_blank" rel="noreferrer">typo3conf/ext/{{ sitepackage.extensionKey }}/</a>
                                         in the root of your TYPO3 installation.</p>
 
-                                    <pre style="white-space: pre-line;">
-                                        <code>
-                                            unzip {{ sitepackage.extensionKey }}.zip -d typo3conf/ext/{{ sitepackage.extensionKey }}
-                                            composer req {{ sitepackage.vendorNameAlternative }}/{{ sitepackage.packageNameAlternative }}:@dev
-                                        </code>
-                                    </pre>
+                                    {% set commands %}
+                                        unzip {{ sitepackage.extensionKey }}.zip -d typo3conf/ext/{{ sitepackage.extensionKey }}
+                                        composer req {{ sitepackage.vendorNameAlternative }}/{{ sitepackage.packageNameAlternative }}:@dev
+                                    {% endset %}
+                                    {% include 'default/partials/commands.html.twig' with {commands: commands} only %}
                                     <p>Activate the extension "{{ sitepackage.title }}" with key {{ sitepackage.extensionKey }} in the Extension Manager.</p>
                                     {% include 'sitepackage/partials/typoscript-provider.twig' %}
                                 </div>

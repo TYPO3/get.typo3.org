@@ -43,17 +43,22 @@ class ChangeHighlighter extends AbstractExtension
 
     public function highlightChanges(string $changeList): ?string
     {
-        $pattern = '#^(?:<li>)(?<content>(?:\d{4}\-\d{2}\-\d{2}\s)?[a-f0-9]{10}.*?(?<important>\[!!!\])?\[(?<type>[A-Z!]+)\].*<\/li>)$#m';
-        return preg_replace_callback(
+        $pattern = '#^<li>(?<commit>(?:\d{4}\-\d{2}\-\d{2}\s)?[a-f0-9]{10,40})(?<rest>.*?)(?<important>\[!!!\])?\[(?<type>[A-Z!]+)\](?<subject>.*)</li>$#m';
+        $changeList = preg_replace_callback(
             $pattern,
-            static function ($matches): string {
-                $cssClass = 'change-' . strtolower($matches['type']);
-                if ($matches['important'] !== '') {
-                    $cssClass .= ' change-important';
-                }
+            static fn(array $matches): string => sprintf(
+                '<li class="change-list-item"><span class="tag-label tag-label-%s">%s</span><span class="change-list-subject">%s</span><span class="change-list-hash">%s</span></li>',
+                strtolower($matches['type']),
+                ucfirst(strtolower($matches['type'])),
+                trim($matches['important'] . $matches['rest'] . $matches['subject']),
+                $matches['commit']
+            ),
+            $changeList
+        );
 
-                return '<li class="pre change ' . $cssClass . '">' . $matches['content'];
-            },
+        return $changeList === null ? null : str_replace(
+            ['<ul>', '<li>'],
+            ['<ul class="change-list">', '<li class="change-list-item">'],
             $changeList
         );
     }
