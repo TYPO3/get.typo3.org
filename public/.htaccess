@@ -1,6 +1,8 @@
 SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
 DirectoryIndex index.php
 RewriteEngine On
+# security.txt lives on typo3.community, see RFC 9116 section 3
+RewriteRule ^(?:\.well-known/)?security\.txt(\.asc)?$ https://typo3.community/.well-known/security.txt$1 [R=301,L]
 Options +FollowSymlinks
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
